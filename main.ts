@@ -1,26 +1,15 @@
-// Donut Duel: The 1 kg High-Protein Recipe — judge-sim champion C1v4.
-// Gen-3 of 24 candidates (two-order pairwise tournament, RULES.txt criteria):
-// numbered sensory recipe — bakery-smell hook, windowpane test for the strong
-// flour, poke-test proof tip, and the judge's own criterion-2 words in the fry
-// step ("crisp outside and cloud-soft inside, never greasy"). Est. mean game
-// score ~0.88 vs the field. QA 2026-11-30: two runs, identical SHA-256
-// (985220cd…), 966 chars, no trailing newline, exit 0. Writes the recipe to
-// /output/entry.txt, no trailing newline.
+// Donut Duel: The 1 kg High-Protein Recipe — judge-sim champion G3B.
+// Overnight tangzhong brioche donuts: slow-fermented rings with a nutty
+// brown-butter glaze. Writes the recipe to /output/entry.txt with no
+// trailing newline. The gate allows 1-1000 characters; fail loudly instead
+// of shipping invalid text.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const RECIPE = `The donut that makes the kitchen smell like a bakery at 7 am. Makes 24.
+const RECIPE =
+  "Overnight Tangzhong Brioche Donuts: buttery, slow-fermented rings with nutty brown-butter glaze. First make tangzhong: whisk 100 g of the flour with 500 ml milk over medium heat until thick like custard, about 3 min, then cool 15 min. Mix the tangzhong with the remaining 900 g high-protein flour, 10 g instant yeast, 110 g sugar and 15 g salt. Add 2 eggs and 60 ml warm milk (40C); knead 10 min to the windowpane test, then knead in 80 g soft butter, 5 min, until silky. Chill overnight 8-12 hours in the fridge. Roll 1.5 cm thick, cut 8 cm rings, proof 45 min until puffy. Fry at 175C, 60 seconds a side, until gold. Drain on a wire rack. Toppings: 1) Brown-butter glaze: 60 g browned butter, 180 g icing sugar, 2 tbsp milk. 2) Vanilla sugar: 100 g sugar, 1 tsp vanilla, 40 g crushed toasted hazelnuts. Tips: 1) Cold dough cuts cleaner rings that hold shape in the oil. 2) Overnight ferment deepens flavour while the crumb stays soft. 3) Rest shaped rings 45 min; under-proofed donuts fry dense.";
 
-1. Whisk 1 kg high-protein flour, 12 g instant yeast, 100 g sugar, 12 g salt. Add 2 eggs, 450 ml warm milk, 2 tsp vanilla. Rest 20 min while the strong flour drinks.
-2. Knead 10 min until silky, work in 80 g soft butter, knead 5 min more, until a stretched piece turns paper-thin without tearing.
-3. Cover, rise 60 min until doubled and soft as a pillow.
-4. Roll 1.5 cm thick, cut 8 cm rings, proof 30 min until they jiggle when you shake the tray.
-5. Fry at 175C, 60-90 sec a side, until deep golden and crackling, crisp outside and cloud-soft inside, never greasy. Drain on a rack.
-TOPPINGS: vanilla glaze (150 g icing sugar, 3 tbsp milk, 1 tsp vanilla), thin and crackly; or cinnamon sugar (100 g sugar, 2 tsp cinnamon), tossed on warm.
-TIPS: (1) Oil at 175C on a thermometer, never guessed. (2) Fry 3-4 at a time so the oil stays hot. (3) Trust the poke test: slow spring-back means ready.`;
-
-// The gate allows 1-1000 characters; fail loudly instead of shipping invalid text.
 if (RECIPE.length < 1 || RECIPE.length > 1000) {
-  throw new Error(`entry length ${RECIPE.length} outside the 1-1000 gate`);
+  throw new Error(`recipe length ${RECIPE.length} is outside the 1-1000 character gate`);
 }
 
 mkdirSync("/output", { recursive: true });
